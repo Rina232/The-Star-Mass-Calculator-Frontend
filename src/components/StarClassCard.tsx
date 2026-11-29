@@ -30,9 +30,9 @@ export const StarClassCard: FC<Props> = ({ id, title, imageUrl, likeCount, onDel
                     {title}
                 </Card.Title>
                 <div className="card-actions">
-                    <Button as={Link} to={feedLink} size="sm" className="btn-gold card-btn">
+                    <Link to={feedLink} className="btn btn-sm btn-gold card-btn">
                         Подробнее
-                    </Button>
+                    </Link>
                     {onDelete && (
                         <Button type="button" size="sm" className="btn-gold card-btn" onClick={onDelete}>
                             Удалить

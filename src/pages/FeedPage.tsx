@@ -65,9 +65,9 @@ export const FeedPage: FC = () => {
         return (
             <section className="empty-screen">
                 <p>Спектральный класс не найден.</p>
-                <Button as={Link} to={ROUTES.CATALOG} className="btn-gold">
+                <Link to={ROUTES.CATALOG} className="btn btn-gold">
                     В каталог
-                </Button>
+                </Link>
             </section>
         );
     }
@@ -78,57 +78,59 @@ export const FeedPage: FC = () => {
 
     return (
         <section className="feed-screen">
-            <video
-                key={`video-${starClass.id}`}
-                className="feed-video"
-                src={videoUrl}
-                poster={imageUrl}
-                autoPlay
-                loop
-                muted
-                playsInline
-                onError={handleVideoError}
-            />
+            <div className="feed-stage">
+                <video
+                    key={`video-${starClass.id}`}
+                    className="feed-video"
+                    src={videoUrl}
+                    poster={imageUrl}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    onError={handleVideoError}
+                />
 
-            <MediaImage key={`poster-${starClass.id}`} className="feed-poster" src={starClass.imageUrl} alt={starClass.title} />
+                <MediaImage key={`poster-${starClass.id}`} className="feed-poster" src={starClass.imageUrl} alt={starClass.title} />
 
-            <div className="feed-overlay-actions">
-                <button
-                    type="button"
-                    className={liked ? "like-badge like-btn like-active" : "like-badge like-btn"}
-                    aria-label={liked ? "Убрать лайк" : "Поставить лайк"}
-                    disabled={!isAuthenticated}
-                    onClick={handleLike}
-                >
-                    <HeartIcon filled={liked} />
-                </button>
-                <span className="icon-desc">{starClass.likeCount}</span>
+                <div className="feed-overlay-actions">
+                    <button
+                        type="button"
+                        className={liked ? "like-badge like-btn like-active" : "like-badge like-btn"}
+                        aria-label={liked ? "Убрать лайк" : "Поставить лайк"}
+                        disabled={!isAuthenticated}
+                        onClick={handleLike}
+                    >
+                        <HeartIcon filled={liked} />
+                    </button>
+                    <span className="icon-desc">{starClass.likeCount}</span>
 
-                <div className="icon-badge">M⨀</div>
-                <span className="icon-desc">{formatAstroNumber(starClass.mass)}</span>
+                    <div className="icon-badge">M⨀</div>
+                    <span className="icon-desc">{formatAstroNumber(starClass.mass)}</span>
 
-                <div className="icon-badge">L⨀</div>
-                <span className="icon-desc">{formatAstroNumber(starClass.luminosity)}</span>
+                    <div className="icon-badge">L⨀</div>
+                    <span className="icon-desc">{formatAstroNumber(starClass.luminosity)}</span>
 
-                <Button className="btn-icon" aria-label="Следующий" onClick={handleNext}>
-                    <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                        <path
-                            d="M24 10V38M10 24L24 38L38 24"
-                            stroke="currentColor"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                </Button>
-            </div>
+                    <Button className="btn-icon" aria-label="Следующий" onClick={handleNext}>
+                        <svg width="22" height="22" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <path
+                                d="M24 10V38M10 24L24 38L38 24"
+                                stroke="currentColor"
+                                strokeWidth="3"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                    </Button>
+                </div>
 
-            <div className="feed-bottom-gradient">
-                <h1 className="feed-title">{starClass.title}</h1>
-                <p className={expanded ? "feed-desc feed-desc-open" : "feed-desc"}>{starClass.description ?? ""}</p>
-                <Button variant="link" className="desc-toggle" onClick={() => setExpanded((value) => !value)}>
-                    {expanded ? "свернуть" : "ещё…"}
-                </Button>
+                <div className="feed-bottom-gradient">
+                    <h1 className="feed-title">{starClass.title}</h1>
+                    <p className={expanded ? "feed-desc feed-desc-open" : "feed-desc"}>{starClass.description ?? ""}</p>
+                    <Button variant="link" className="desc-toggle" onClick={() => setExpanded((value) => !value)}>
+                        {expanded ? "свернуть" : "ещё…"}
+                    </Button>
+                </div>
             </div>
         </section>
     );

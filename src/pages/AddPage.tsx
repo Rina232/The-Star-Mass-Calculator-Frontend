@@ -145,7 +145,7 @@ export const AddPage: FC = () => {
 
     return (
         <section className="form-screen">
-            <div className="form-panel">
+            <div className="form-panel form-panel-wide">
                 {error && (
                     <Alert variant="danger" className="form-alert">
                         {error}
@@ -160,7 +160,7 @@ export const AddPage: FC = () => {
                             класса
                         </h1>
 
-                        <form onSubmit={handleCreate}>
+                        <form className="add-form" onSubmit={handleCreate}>
                             {mediaField}
 
                             <div className="field">
@@ -189,7 +189,7 @@ export const AddPage: FC = () => {
                             класса
                         </h1>
 
-                        <form onSubmit={handlePublish}>
+                        <form className="add-form" onSubmit={handlePublish}>
                             {mediaField}
 
                             <div className="field">

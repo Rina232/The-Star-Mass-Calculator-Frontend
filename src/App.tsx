@@ -6,10 +6,11 @@ import { CatalogPage } from "./pages/CatalogPage";
 import { FeedPage } from "./pages/FeedPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ROUTES } from "./Routes";
+import { ROUTER_BASENAME } from "./constants";
 
 function App() {
     return (
-        <BrowserRouter>
+        <BrowserRouter basename={ROUTER_BASENAME}>
             <Routes>
                 <Route element={<AppLayout />}>
                     <Route index element={<Navigate to={ROUTES.FEED} replace />} />
