@@ -149,7 +149,7 @@ body,
     height: 100%;
     object-fit: cover;
     z-index: 1;
-    background: radial-gradient(circle at 50% 45%, #4a6fe0 0%, #24346f 35%, #0a0d1f 75%);
+    background: #000;
 }
 
 .feed-poster {
@@ -265,10 +265,11 @@ body,
 }
 
 .catalog-screen {
-    --catalog-columns: 2;
+    --card-min-width: 160px;
+    --catalog-max-columns: 3;
     --catalog-gap: 10px;
     width: 100%;
-    max-width: 1280px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 0 18px 30px;
 }
@@ -392,7 +393,16 @@ body,
 
 .catalog-grid {
     display: grid;
-    grid-template-columns: repeat(var(--catalog-columns), minmax(0, 1fr));
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(
+            max(
+                var(--card-min-width),
+                calc((100% - (var(--catalog-max-columns) - 1) * var(--catalog-gap)) / var(--catalog-max-columns))
+            ),
+            1fr
+        )
+    );
     gap: var(--catalog-gap);
 }
 
@@ -679,7 +689,6 @@ body,
 
 @media (max-width: 359px) {
     .catalog-screen {
-        --catalog-columns: 1;
         padding: 0 12px 24px;
     }
 
@@ -695,7 +704,6 @@ body,
 
 @media (min-width: 576px) {
     .catalog-screen {
-        --catalog-columns: 3;
         --catalog-gap: 14px;
         padding: 0 24px 32px;
     }
@@ -732,8 +740,7 @@ body,
     }
 
     .catalog-screen {
-        --catalog-columns: 4;
-        --catalog-gap: 16px;
+        --catalog-gap: 20px;
         padding: 0 32px 40px;
     }
 
@@ -771,10 +778,8 @@ body,
 
     .feed-screen {
         display: flex;
-        align-items: center;
         justify-content: center;
-        padding: 24px;
-        background: radial-gradient(circle at 50% 40%, #141b3d 0%, #05060d 70%);
+        background: var(--bg-dark);
     }
 
     .feed-stage {
@@ -783,9 +788,6 @@ body,
         height: 100%;
         max-width: 100%;
         aspect-ratio: 9 / 16;
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
     }
 
     .feed-title {
@@ -803,11 +805,6 @@ body,
 }
 
 @media (min-width: 992px) {
-    .catalog-screen {
-        --catalog-columns: 5;
-        --catalog-gap: 18px;
-    }
-
     .form-panel-wide {
         max-width: 900px;
         padding: 32px;
@@ -841,12 +838,5 @@ body,
     .field textarea {
         font-size: 14px;
         padding: 9px 10px;
-    }
-}
-
-@media (min-width: 1400px) {
-    .catalog-screen {
-        --catalog-columns: 6;
-        --catalog-gap: 20px;
     }
 }
