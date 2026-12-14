@@ -102,22 +102,6 @@ export const AddPage: FC = () => {
             <label>Медиа</label>
 
             <div className="media-item">
-                <img className="media-preview-img" src={previewImage} alt="" />
-                <input
-                    type="file"
-                    id="photoInput"
-                    name="photo"
-                    accept="image/*"
-                    className="media-file-input"
-                    onChange={handleFile(setImage)}
-                />
-                <label htmlFor="photoInput" className="media-btn">
-                    Фото
-                    <PlusIcon />
-                </label>
-            </div>
-
-            <div className="media-item">
                 <video
                     key={previewVideo}
                     className="media-preview-video"
@@ -137,6 +121,22 @@ export const AddPage: FC = () => {
                 />
                 <label htmlFor="videoInput" className="media-btn">
                     Видео
+                    <PlusIcon />
+                </label>
+            </div>
+
+            <div className="media-item">
+                <img className="media-preview-img" src={previewImage} alt="" />
+                <input
+                    type="file"
+                    id="photoInput"
+                    name="photo"
+                    accept="image/*"
+                    className="media-file-input"
+                    onChange={handleFile(setImage)}
+                />
+                <label htmlFor="photoInput" className="media-btn">
+                    Фото
                     <PlusIcon />
                 </label>
             </div>

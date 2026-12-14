@@ -801,36 +801,36 @@ body,
 
     .form-title {
         font-size: 28px;
+        line-height: 1.15;
     }
 }
 
 @media (min-width: 992px) {
-    .form-panel-wide {
-        max-width: 900px;
-        padding: 32px;
+    .form-screen {
+        padding: 20px 24px;
     }
 
-    .add-form {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 32px;
-        align-items: start;
+    .form-panel-wide {
+        max-width: 480px;
+        padding: 20px 24px;
+    }
+
+    .form-panel-wide .form-title {
+        margin-bottom: 14px;
     }
 
     .add-form .media-field {
-        grid-column: 1;
-        grid-row: 1 / span 6;
-        margin-bottom: 0;
+        margin-bottom: 8px;
     }
 
-    .add-form > .field:not(.media-field),
-    .add-form > .save-btn {
-        grid-column: 2;
+    .add-form .media-item {
+        gap: 6px;
+        margin-bottom: 10px;
     }
 
     .add-form .media-preview-img,
     .add-form .media-preview-video {
-        height: 180px;
+        height: 110px;
     }
 
     .field input[type="text"],
