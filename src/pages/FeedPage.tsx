@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC, type SyntheticEvent } from "react";
+import { useEffect, useRef, useState, type FC, type SyntheticEvent } from "react";
 import { Button } from "react-bootstrap";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { HeartIcon } from "../components/HeartIcon";
@@ -17,12 +17,15 @@ export const FeedPage: FC = () => {
     const { current: starClass, notFound } = useAppSelector((state) => state.feed);
     const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
     const [expanded, setExpanded] = useState(false);
+    const loadedByNextId = useRef<number | null>(null);
 
     useEffect(() => {
-        if (id && starClass && String(starClass.id) === id) {
+        const numericId = id ? Number(id) : undefined;
+        if (numericId !== undefined && loadedByNextId.current === numericId) {
+            loadedByNextId.current = null;
             return;
         }
-        dispatch(getFeedStarClass({ id: id ? Number(id) : undefined }));
+        dispatch(getFeedStarClass({ id: numericId }));
     }, [dispatch, id]);
 
     useEffect(() => {
@@ -36,6 +39,7 @@ export const FeedPage: FC = () => {
         }
         try {
             const next = await dispatch(getFeedStarClass({ id: starClass.id, next: true })).unwrap();
+            loadedByNextId.current = next.id;
             navigate(`${ROUTES.FEED}/${next.id}`);
         } catch {
             return;
