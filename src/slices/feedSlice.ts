@@ -1,6 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { api } from "../api";
-import type { StarClassResponseDto } from "../api/Api";
+import type { FeedSessionResponseDto, FeedStarClassResponseDto, StarClassResponseDto } from "../api/Api";
 import {
     getFirstPublishedStarClass,
     getNextPublishedStarClass,
@@ -12,7 +12,10 @@ import { setUser } from "./userSlice";
 import type { UserState } from "./userSlice";
 
 interface FeedState {
-    current: StarClassResponseDto | null;
+    session: FeedSessionResponseDto | null;
+    sessionLoading: boolean;
+    sessionReady: boolean;
+    current: FeedStarClassResponseDto | null;
     notFound: boolean;
     error: string | null;
 }
@@ -27,13 +30,35 @@ interface FeedRequest {
 }
 
 const initialState: FeedState = {
+    session: null,
+    sessionLoading: false,
+    sessionReady: false,
     current: null,
     notFound: false,
     error: null,
 };
 
+export const initFeedSession = createAsyncThunk<
+    FeedSessionResponseDto,
+    void,
+    { state: { feed: FeedState }; rejectValue: string }
+>(
+    "feed/initFeedSession",
+    async (_, { rejectWithValue }) => {
+        try {
+            const response = await api.starClasses.createFeedSession();
+            return response.data;
+        } catch (error) {
+            return rejectWithValue(getErrorMessage(error, "Не удалось сформировать ленту"));
+        }
+    },
+    {
+        condition: (_, { getState }) => !getState().feed.sessionLoading,
+    },
+);
+
 export const getFeedStarClass = createAsyncThunk<
-    StarClassResponseDto,
+    FeedStarClassResponseDto,
     FeedRequest,
     { state: ThunkState; rejectValue: string }
 >("feed/getFeedStarClass", async ({ id, next }, { getState, rejectWithValue }) => {
@@ -75,6 +100,23 @@ const feedSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder
+            .addCase(initFeedSession.pending, (state) => {
+                state.sessionLoading = true;
+                state.sessionReady = false;
+            })
+            .addCase(initFeedSession.fulfilled, (state, action) => {
+                state.session = action.payload;
+                state.sessionLoading = false;
+                state.sessionReady = true;
+            })
+            .addCase(initFeedSession.rejected, (state, action) => {
+                if (action.meta.condition) {
+                    return;
+                }
+                state.session = null;
+                state.sessionLoading = false;
+                state.sessionReady = true;
+            })
             .addCase(getFeedStarClass.pending, (state) => {
                 state.error = null;
             })

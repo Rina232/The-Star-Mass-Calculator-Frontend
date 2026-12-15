@@ -687,6 +687,67 @@ body,
     cursor: default;
 }
 
+.catalog-stats {
+    color: var(--text-side);
+    font-size: 13px;
+    text-align: center;
+    margin: 4px 0 10px;
+}
+
+.catalog-pagination-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.catalog-pagination {
+    --bs-pagination-color: var(--gold);
+    --bs-pagination-bg: rgba(10, 12, 30, 0.75);
+    --bs-pagination-border-color: var(--border);
+    --bs-pagination-hover-color: var(--gold-hover);
+    --bs-pagination-hover-bg: rgba(20, 24, 52, 0.9);
+    --bs-pagination-hover-border-color: var(--gold);
+    --bs-pagination-focus-color: var(--gold-hover);
+    --bs-pagination-focus-bg: rgba(20, 24, 52, 0.9);
+    --bs-pagination-focus-box-shadow: 0 0 0 0.2rem rgba(212, 168, 50, 0.25);
+    --bs-pagination-active-color: var(--gold-button-text);
+    --bs-pagination-active-bg: var(--gold);
+    --bs-pagination-active-border-color: var(--gold);
+    --bs-pagination-disabled-color: rgba(185, 210, 255, 0.35);
+    --bs-pagination-disabled-bg: rgba(10, 12, 30, 0.5);
+    --bs-pagination-disabled-border-color: var(--border);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+.feed-counter {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(10, 12, 30, 0.75);
+    color: var(--text-main);
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.feed-counter-position {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.feed-counter-batch {
+    color: var(--text-side);
+    font-size: 11px;
+}
+
 @media (max-width: 359px) {
     .catalog-screen {
         padding: 0 12px 24px;

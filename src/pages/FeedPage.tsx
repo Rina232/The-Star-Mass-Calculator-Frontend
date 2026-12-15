@@ -14,19 +14,22 @@ export const FeedPage: FC = () => {
     const { id } = useParams();
     const navigate = useNavigate();
     const dispatch = useAppDispatch();
-    const { current: starClass, notFound } = useAppSelector((state) => state.feed);
+    const { current: starClass, notFound, sessionReady } = useAppSelector((state) => state.feed);
     const isAuthenticated = useAppSelector((state) => state.user.isAuthenticated);
     const [expanded, setExpanded] = useState(false);
     const loadedByNextId = useRef<number | null>(null);
 
     useEffect(() => {
+        if (!sessionReady) {
+            return;
+        }
         const numericId = id ? Number(id) : undefined;
         if (numericId !== undefined && loadedByNextId.current === numericId) {
             loadedByNextId.current = null;
             return;
         }
         dispatch(getFeedStarClass({ id: numericId }));
-    }, [dispatch, id]);
+    }, [dispatch, id, sessionReady]);
 
     useEffect(() => {
         setExpanded(false);
@@ -94,6 +97,17 @@ export const FeedPage: FC = () => {
                     playsInline
                     onError={handleVideoError}
                 />
+
+                {starClass.feedPosition !== undefined && starClass.feedSize !== undefined && (
+                    <div className="feed-counter">
+                        <span className="feed-counter-position">
+                            {starClass.feedPosition} / {starClass.feedSize}
+                        </span>
+                        {starClass.feedBatch !== undefined && (
+                            <span className="feed-counter-batch">набор {starClass.feedBatch}</span>
+                        )}
+                    </div>
+                )}
 
                 <MediaImage key={`poster-${starClass.id}`} className="feed-poster" src={starClass.imageUrl} alt={starClass.title} />
 

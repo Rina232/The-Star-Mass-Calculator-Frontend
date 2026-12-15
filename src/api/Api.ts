@@ -63,6 +63,61 @@ export interface StarClassResponseDto {
   publishedAt: string | null;
 }
 
+export interface StarClassPageResponseDto {
+  items: StarClassResponseDto[];
+  /** @example 100000 */
+  total: number;
+  /** @example 1 */
+  page: number;
+  /** @example 12 */
+  limit: number;
+  /** @example 8334 */
+  totalPages: number;
+  /** @example 3.42 */
+  queryTimeMs: number;
+}
+
+export interface FeedSessionResponseDto {
+  /** @example "feed:guest:5f0c7c1e-0e7a-4c55-8d0e-2b1f3c4a5d6e" */
+  key: string;
+  /** @example 1 */
+  position: number;
+  /** @example 100 */
+  size: number;
+  /** @example 1 */
+  batch: number;
+}
+
+export interface FeedStarClassResponseDto {
+  /** @example 1 */
+  id: number;
+  /** @example "Тестовый класс" */
+  title: string;
+  /** @example "Тестовое описание" */
+  description: string | null;
+  status: "draft" | "published" | "deleted";
+  /** @example "http://localhost:9000/media/spektralnyy-klass-o-1758499274000-842391.jpg" */
+  imageUrl: string;
+  /** @example "http://localhost:9000/media/spektralnyy-klass-o-1758499275000-117452.mp4" */
+  videoUrl: string;
+  mass: number | null;
+  luminosity: number | null;
+  /** @example 3 */
+  likeCount: number;
+  isMine?: 0 | 1;
+  isLiked?: 0 | 1;
+  /** @format date-time */
+  createdAt: string;
+  /** @format date-time */
+  publishedAt: string | null;
+  /** @example 1 */
+  feedPosition?: number;
+  /** @example 100 */
+  feedSize?: number;
+  /** @example 1 */
+  feedBatch?: number;
+}
+
 export interface PublishStarClassDto {
   /**
    * @maxLength 500
@@ -322,7 +377,7 @@ export class Api<
      *
      * @tags Услуга
      * @name GetPublishedStarClasses
-     * @summary Список опубликованных услуг с фильтром по массе
+     * @summary Страница опубликованных услуг с фильтром по массе
      * @request GET:/api/star-classes
      */
     getPublishedStarClasses: (
@@ -331,10 +386,23 @@ export class Api<
         minMass?: number;
         /** @example 25 */
         maxMass?: number;
+        /**
+         * @min 1
+         * @default 1
+         * @example 1
+         */
+        page?: number;
+        /**
+         * @min 1
+         * @max 100
+         * @default 12
+         * @example 12
+         */
+        limit?: number;
       },
       params: RequestParams = {},
     ) =>
-      this.request<StarClassResponseDto[], any>({
+      this.request<StarClassPageResponseDto, any>({
         path: `/api/star-classes`,
         method: "GET",
         query: query,
@@ -376,6 +444,22 @@ export class Api<
      * No description
      *
      * @tags Услуга
+     * @name CreateFeedSession
+     * @summary Сформировать ленту из 100 случайных услуг в Redis
+     * @request POST:/api/star-classes/feed/session
+     */
+    createFeedSession: (params: RequestParams = {}) =>
+      this.request<FeedSessionResponseDto, any>({
+        path: `/api/star-classes/feed/session`,
+        method: "POST",
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @tags Услуга
      * @name GetFeedStarClass
      * @summary Лента
      * @request GET:/api/star-classes/feed
@@ -389,7 +473,7 @@ export class Api<
       },
       params: RequestParams = {},
     ) =>
-      this.request<StarClassResponseDto, void>({
+      this.request<FeedStarClassResponseDto, void>({
         path: `/api/star-classes/feed`,
         method: "GET",
         query: query,

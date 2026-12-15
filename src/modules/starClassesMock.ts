@@ -1,3 +1,4 @@
+import type { StarClassPageResponseDto } from "../api/Api";
 import type { StarClass } from "../types/starClass";
 import { STAR_CLASSES_MOCK } from "./mock";
 
@@ -33,4 +34,23 @@ export const getNextPublishedStarClass = (afterId: number): StarClass | undefine
         return list[0];
     }
     return list[(index + 1) % list.length];
+};
+
+export const getPublishedStarClassesPage = (
+    page: number,
+    limit: number,
+    minMass?: number,
+    maxMass?: number,
+): StarClassPageResponseDto => {
+    const list = getPublishedStarClasses(minMass, maxMass);
+    const totalPages = Math.ceil(list.length / limit);
+    const safePage = Math.min(Math.max(page, 1), Math.max(totalPages, 1));
+    return {
+        items: list.slice((safePage - 1) * limit, safePage * limit),
+        total: list.length,
+        page: safePage,
+        limit,
+        totalPages,
+        queryTimeMs: 0,
+    };
 };

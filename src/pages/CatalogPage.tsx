@@ -1,24 +1,39 @@
 import { useEffect, type FC } from "react";
 import { Alert } from "react-bootstrap";
 import { FilterForm } from "../components/FilterForm";
+import { Pagination } from "../components/Pagination";
 import { StarClassCard } from "../components/StarClassCard";
 import {
     deleteStarClass,
     getStarClassesList,
     setMaxMass,
     setMinMass,
+    setPage,
 } from "../slices/starClassesSlice";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 
 export const CatalogPage: FC = () => {
     const dispatch = useAppDispatch();
-    const { minMass, maxMass, items, error } = useAppSelector((state) => state.starClasses);
+    const { minMass, maxMass, items, error, page, total, totalPages, queryTimeMs } = useAppSelector(
+        (state) => state.starClasses,
+    );
     const { isAuthenticated, username } = useAppSelector((state) => state.user);
 
     useEffect(() => {
         document.title = "Каталог спектральных классов";
         dispatch(getStarClassesList());
     }, [dispatch]);
+
+    const handleSearch = () => {
+        dispatch(setPage(1));
+        dispatch(getStarClassesList());
+    };
+
+    const handlePageChange = (nextPage: number) => {
+        dispatch(setPage(nextPage));
+        dispatch(getStarClassesList());
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
     return (
         <section className="catalog-screen">
@@ -30,7 +45,7 @@ export const CatalogPage: FC = () => {
                     maxValue={maxMass}
                     onMinChange={(value) => dispatch(setMinMass(value))}
                     onMaxChange={(value) => dispatch(setMaxMass(value))}
-                    onSubmit={() => dispatch(getStarClassesList())}
+                    onSubmit={handleSearch}
                 />
             </div>
 
@@ -38,6 +53,13 @@ export const CatalogPage: FC = () => {
                 <Alert variant="danger" className="catalog-alert">
                     {error}
                 </Alert>
+            )}
+
+            {!error && total > 0 && (
+                <p className="catalog-stats">
+                    Найдено {total.toLocaleString("ru-RU")} · страница {page} из {totalPages.toLocaleString("ru-RU")}
+                    {queryTimeMs !== null && queryTimeMs > 0 && <> · запрос к БД {queryTimeMs} мс</>}
+                </p>
             )}
 
             <div className="catalog-grid">
@@ -59,6 +81,10 @@ export const CatalogPage: FC = () => {
                         />
                     ))
                 )}
+            </div>
+
+            <div className="catalog-pagination-wrap">
+                <Pagination currentPage={page} totalPages={totalPages} onPageChange={handlePageChange} />
             </div>
         </section>
     );
